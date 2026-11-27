@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ru" class="js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Лилит · Натальная карта с точностью до минуты</title>
+  <meta name="description" content="Твоя натальная карта: кто ты, как любишь, где твоя сила и что происходит сейчас. Точный расчёт, совместимость с ним, бесплатно и без регистрации." />
+  <meta name="theme-color" content="#0f0a0b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Symbols:wght@400;500&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="art/hero.webp" />
+  <script type="module" crossorigin src="./assets/index-BpCTWJHi.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-rnsp6enC.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="#" data-go="form"><span class="logo-mark">⚸&#xFE0E;</span>Лилит</a>
+    <a class="top-bot" href="https://t.me/lilith_natal_bot?start=a_app_header" target="_blank" rel="noopener" aria-label="Личный расклад в Telegram">Личный расклад: <svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.04 15.6l-.37 5.2c.53 0 .76-.23 1.04-.5l2.5-2.4 5.18 3.8c.95.52 1.62.25 1.88-.88l3.4-15.98c.3-1.4-.5-1.95-1.43-1.6L1.33 10.2c-1.36.53-1.34 1.3-.23 1.64l5.1 1.6L18.05 6c.56-.37 1.07-.17.65.2z"/></svg></a>
+  </header>
+
+  <main id="app">
+    <!-- ================= ФОРМА ================= -->
+    <section id="view-form" class="view">
+      <div class="hero">
+        <div class="hero-art" aria-hidden="true"><img src="art/hero.webp" alt="" /></div>
+        <div class="hero-copy">
+          <h1 id="form-title">Твоя натальная карта. <em>Точно до минуты.</em></h1>
+          <p class="lead" id="form-lead">Кто ты на самом деле, как любишь, где твоя сила и что происходит в твоей жизни сейчас.</p>
+
+          <ul class="trust"><li>Бесплатно, без регистрации</li><li>Не храним ваши данные</li></ul>
+
+          <form id="form" class="form" autocomplete="off" novalidate>
+            <label class="field">
+              <span>Имя</span>
+              <input name="name" type="text" maxlength="40" placeholder="Как тебя зовут" />
+            </label>
+            <div class="row2">
+              <label class="field">
+                <span>Дата рождения</span>
+                <input name="date" type="date" required min="1900-01-01" max="2060-12-31" />
+              </label>
+              <label class="field">
+                <span>Время по часам</span>
+                <input name="time" type="time" required />
+              </label>
+            </div>
+            <label class="check"><input name="notime" type="checkbox" /> Время не знаю</label>
+            <p class="hint" id="notime-hint" hidden>Без времени не будет асцендента и домов. Время есть в свидетельстве о рождении.</p>
+
+            <label class="field city">
+              <span>Город рождения</span>
+              <input name="city" type="text" placeholder="Начни вводить: Казань" aria-autocomplete="list" aria-controls="city-list" />
+              <ul id="city-list" class="suggest" role="listbox" hidden></ul>
+            </label>
+            <p class="place-picked" id="place-picked" hidden></p>
+
+            <details class="manual" id="manual">
+              <summary>Задать координаты и UTC вручную</summary>
+              <div class="row3">
+                <label class="field"><span>Широта</span><input name="lat" type="number" step="0.0001" min="-89.9" max="89.9" placeholder="55.7558" /></label>
+                <label class="field"><span>Долгота</span><input name="lon" type="number" step="0.0001" min="-180" max="180" placeholder="37.6173" /></label>
+                <label class="field"><span>UTC, ч</span><input name="utc" type="number" step="0.25" min="-12" max="14" placeholder="3" /></label>
+              </div>
+              <p class="hint">Если город не находится или в документах время другого пояса. Ручное смещение заменяет базу часовых поясов.</p>
+            </details>
+
+            <p class="error" id="form-error" role="alert" hidden></p>
+            <button class="btn-main" type="submit">Открыть мою карту</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="saved" id="saved" hidden>
+        <h2>Твои карты</h2>
+        <ul id="saved-list"></ul>
+      </div>
+    </section>
+
+    <!-- ================= КАРТА ================= -->
+    <section id="view-chart" class="view" hidden>
+      <div class="portrait">
+        <div class="p-copy">
+          <h1 id="c-name">Натальная карта</h1>
+          <p class="p-essence" id="c-essence"></p>
+          <ul class="p-three" id="c-big3"></ul>
+          <p class="c-meta" id="c-meta"></p>
+          <div class="p-actions">
+            <button class="btn-gold" type="button" data-scroll="compat">Совместимость с ним</button>
+            <button class="btn-line" type="button" id="share">Поделиться картой</button>
+            <button class="btn-line" type="button" id="for-other">Посчитать для другого</button>
+          </div>
+        </div>
+        <div class="p-wheel">
+          <div class="wheel-frame"><img src="art/wheelbg.webp" alt="" aria-hidden="true" /><div id="wheel"></div></div>
+          <p class="wheel-tip">Нажми на любую планету</p>
+        </div>
+      </div>
+      <div class="notes" id="c-notes"></div>
+
+      <div class="story" id="story"></div>
+
+      <section class="now" id="now"></section>
+
+      <section class="compat" id="compat">
+        <div class="compat-art" aria-hidden="true"><img src="art/twomoons.webp" alt="" loading="lazy" /></div>
+        <div class="compat-body">
+          <h2>Совместимость <em>с ним</em></h2>
+          <p class="lead">Введи его дату рождения: покажем, что вас тянет друг к другу и где будет искрить.</p>
+          <form id="pform" class="form" autocomplete="off" novalidate>
+            <div class="row2">
+              <label class="field"><span>Его имя</span><input name="name" type="text" maxlength="40" placeholder="Необязательно" /></label>
+              <label class="field"><span>Дата рождения</span><input name="date" type="date" required min="1900-01-01" max="2060-12-31" /></label>
+            </div>
+            <div class="row2">
+              <label class="field"><span>Время <em>если знаешь</em></span><input name="time" type="time" /></label>
+              <label class="field city"><span>Город <em>если знаешь</em></span>
+                <input name="city" type="text" placeholder="Москва" aria-autocomplete="list" aria-controls="pcity-list" />
+                <ul id="pcity-list" class="suggest" role="listbox" hidden></ul>
+              </label>
+            </div>
+            <p class="error" id="pform-error" role="alert" hidden></p>
+            <button class="btn-main" type="submit">Проверить совместимость</button>
+          </form>
+          <div id="compat-result" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="friends">
+        <div class="friends-art" aria-hidden="true"><img src="art/friend.webp" alt="" loading="lazy" /></div>
+        <div class="friends-body">
+          <h2>Посчитай <em>подруге</em></h2>
+          <p class="lead">Отправь ей ссылку на приложение или свою карту. Самое интересное начинается, когда сравниваешь.</p>
+          <div class="p-actions">
+            <a class="btn-gold" id="tg-share" href="#" target="_blank" rel="noopener">Отправить в Telegram</a>
+            <button class="btn-line" type="button" id="for-other-2">Посчитать карту подруги</button>
+          </div>
+          <p class="fine">В Лилит можно подарить подруге прогноз: она получит главу «Как ты любишь» бесплатно.</p>
+        </div>
+      </section>
+
+      <section class="bot" id="bot-offer">
+        <div class="bot-art" aria-hidden="true"><img src="art/snake.webp" alt="" loading="lazy" /></div>
+        <div class="bot-body">
+          <h2>Это карта. <em>А что будет у тебя на этой неделе?</em></h2>
+          <ul class="bot-list">
+            <li><b>Прогноз каждое утро</b> по твоей карте, а не по знаку</li>
+            <li><b>Разбор месяца и года</b> с точными датами: когда действовать, когда переждать</li>
+            <li><b>Мы с ним</b>: карта пары и прогноз для вас двоих</li>
+            <li><b>Твоя Лилит</b>: тень, желания и то, что в тебе не приручить</li>
+          </ul>
+          <a class="btn-gold big" id="bot-cta" href="https://t.me/lilith_natal_bot?start=a_app_offer" target="_blank" rel="noopener">Зайди и посмотри</a>
+          <p class="fine">Карту, большую тройку и характер Лилит открывает бесплатно.</p>
+        </div>
+      </section>
+
+      <section class="pro" id="pro">
+        <div class="pro-head">
+          <h2>Для тех, кто разбирается</h2>
+          <p>Градусы, аспекты, достоинства по Лилли, семь систем домов и почему у других сервисов цифры другие.</p>
+          <button class="btn-line" type="button" id="pro-toggle" aria-expanded="false" aria-controls="pro-body">Открыть расчёт</button>
+        </div>
+        <div id="pro-body" hidden>
+          <details class="settings" id="settings">
+            <summary>Настройки расчёта</summary>
+            <div class="set-grid">
+              <label class="field"><span>Система домов</span><select name="house" id="s-house"></select></label>
+              <label class="field"><span>Лунный узел</span>
+                <select name="node" id="s-node"><option value="true">Истинный</option><option value="mean">Средний</option></select></label>
+              <label class="field"><span>Лилит</span>
+                <select name="lilith" id="s-lilith"><option value="mean">Средняя (как на astro.com)</option><option value="true">Истинная</option></select></label>
+              <label class="field"><span>Управители</span>
+                <select name="modern" id="s-modern"><option value="0">Традиционные</option><option value="1">Современные</option></select></label>
+              <label class="check"><input type="checkbox" id="s-minor" /> Минорные аспекты</label>
+            </div>
+          </details>
+          <nav class="tabs" role="tablist" id="tabs">
+            <button role="tab" data-tab="planets" aria-selected="true">Положения</button>
+            <button role="tab" data-tab="aspects">Аспекты</button>
+            <button role="tab" data-tab="accents">Акценты и достоинства</button>
+            <button role="tab" data-tab="why">Почему у других иначе</button>
+            <button role="tab" data-tab="test">Проверь на себе</button>
+            <button role="tab" data-tab="method">Методика</button>
+          </nav>
+          <div id="tab-body" class="tab-body" role="tabpanel"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <aside class="sheet" id="detail" aria-live="polite" aria-label="Планета" hidden></aside>
+  <div class="sheet-back" id="sheet-back" hidden></div>
+
+  <a class="sticky-cta" id="sticky-cta" href="https://t.me/lilith_natal_bot?start=a_app_sticky" target="_blank" rel="noopener" hidden>
+    <span>Что у тебя на этой неделе</span><b>Открыть Лилит</b>
+  </a>
+
+</body>
+</html>
