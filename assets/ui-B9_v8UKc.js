@@ -1,0 +1,1 @@
+var e=e=>{for(let t=0;t<2;t++)e=e.replace(/(^|[\s>(« ])([а-яёА-ЯЁ]{1,2}) /g,`$1$2\xA0`);return e.replace(/ – /g,`\xA0– `)},t=(e,t=document)=>t.querySelector(e),n=()=>{try{let e=localStorage.getItem(`lc_sign`);return e===null?null:+e}catch{return null}},r=e=>{try{localStorage.setItem(`lc_sign`,e)}catch{}};export{r as i,n,e as r,t};
