@@ -10,13 +10,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Symbols:wght@400;500&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="art/hero.webp" />
-  <script type="module" crossorigin src="./assets/main-DMSLFQcS.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/style-DjKbIdhq.js">
-  <link rel="stylesheet" crossorigin href="./assets/style-DE9fqQ0H.css">
+  <script type="module" crossorigin src="./assets/main-D6q6WrEe.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/lilith-signs-D4-cXYJB.js">
+  <link rel="modulepreload" crossorigin href="./assets/ui-tecTflpc.js">
+  <link rel="modulepreload" crossorigin href="./assets/texts-CSL-FLij.js">
+  <link rel="modulepreload" crossorigin href="./assets/pair-texts-Dav9VRE9.js">
+  <link rel="stylesheet" crossorigin href="./assets/lilith-signs-BwD86ny2.css">
 </head>
 <body>
   <header class="top">
     <a class="logo" href="#" data-go="form"><span class="logo-mark">⚸&#xFE0E;</span>Лилит</a>
+    <nav class="nav" aria-label="Разделы"><a href="./" data-go="form" aria-current="page">Карта</a><a href="sovmestimost.html">Совместимость</a><a href="segodnya.html">Сегодня</a><a href="lilith.html">Лилит</a></nav>
     <a class="top-bot" href="https://t.me/lilith_astro_bot?start=a_app_header" target="_blank" rel="noopener" aria-label="Личный расклад в Telegram">Личный расклад: <svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.04 15.6l-.37 5.2c.53 0 .76-.23 1.04-.5l2.5-2.4 5.18 3.8c.95.52 1.62.25 1.88-.88l3.4-15.98c.3-1.4-.5-1.95-1.43-1.6L1.33 10.2c-1.36.53-1.34 1.3-.23 1.64l5.1 1.6L18.05 6c.56-.37 1.07-.17.65.2z"/></svg></a>
   </header>
 
@@ -76,6 +80,16 @@
         <h2>Твои карты</h2>
         <ul id="saved-list"></ul>
       </div>
+
+      <section class="doors" aria-labelledby="doors-h">
+        <h2 id="doors-h">Что ещё <em>можно узнать</em></h2>
+        <div class="doors-grid">
+          <article><img src="art/twomoons.webp" alt="" loading="lazy" /><h3>Совместимость знаков</h3>
+            <form id="q-form" class="q-form"><select id="q-a" aria-label="Твой знак"><option value="">Твой знак</option></select><select id="q-b" aria-label="Второй знак"><option value="">Второй знак</option></select><button class="btn-line" type="submit">Проверить</button></form></article>
+          <article><img src="art/eclipse.webp" alt="" loading="lazy" /><h3><a href="segodnya.html">Что сегодня</a></h3><p id="door-moon">Прогноз для твоего знака, предсказание и&nbsp;новости неба</p></article>
+          <article><img src="art/woman.webp" alt="" loading="lazy" /><h3><a href="lilith.html">Знак твоей Лилит</a></h3><p>Что тебе когда-то запретили и&nbsp;что ты с&nbsp;тех пор прячешь</p></article>
+        </div>
+      </section>
     </section>
 
     <!-- ================= КАРТА ================= -->
@@ -98,6 +112,9 @@
         </div>
       </div>
       <div class="notes" id="c-notes"></div>
+      <nav class="toc" aria-label="Разделы карты">
+        <button type="button" data-scroll="story">О тебе</button><button type="button" data-scroll="now">Сейчас</button><button type="button" data-scroll="y27">2027</button><button type="button" data-scroll="places">Города</button><button type="button" data-scroll="compat">Пара</button><button type="button" data-scroll="pro">Расчёт</button>
+      </nav>
 
       <div class="story" id="story"></div>
 
@@ -195,7 +212,7 @@
     </section>
   </main>
 
-  <nav class="foot"><a href="lilith.html">Лилит по дате рождения: таблица знаков 1940–2029</a></nav>
+  <footer class="site-foot"><nav aria-label="Все разделы"><a href="./">Натальная карта</a><a href="sovmestimost.html">Совместимость знаков</a><a href="segodnya.html">Гороскоп на сегодня</a><a href="lilith.html">Лилит по дате рождения</a></nav><p>Астрология – это взгляд на себя, а не приговор</p></footer>
 
   <aside class="sheet" id="detail" aria-live="polite" aria-label="Планета" hidden></aside>
   <div class="sheet-back" id="sheet-back" hidden></div>
